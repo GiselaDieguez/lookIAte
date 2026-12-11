@@ -35,3 +35,6 @@ build/
 ### Docs locales (fuera del repo) ###
 *.png
 PLAN_PENDIENTE.txt
+
+# Backups generados por la app (app.backup.dir)
+backups/

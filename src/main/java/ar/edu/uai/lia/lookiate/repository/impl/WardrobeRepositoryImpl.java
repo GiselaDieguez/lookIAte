@@ -35,4 +35,9 @@ public class WardrobeRepositoryImpl implements WardrobeRepository {
     public void delete(String id) {
         repository.deleteById(id);
     }
+
+    @Override
+    public List<Wardrobe> findByUser(String userId) {
+        return repository.findByUser_UserId(userId);
+    }
 }

@@ -47,6 +47,11 @@ public class OutfitRepositoryImpl implements OutfitRepository {
     }
 
     @Override
+    public long countByUser(String userId) {
+        return repository.countByUserId(userId);
+    }
+
+    @Override
     public List<Outfit> findByOccasion(String occasion) {
         return repository.findByOccasion(occasion);
     }

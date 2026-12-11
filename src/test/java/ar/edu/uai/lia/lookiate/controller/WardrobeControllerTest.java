@@ -3,6 +3,7 @@ package ar.edu.uai.lia.lookiate.controller;
 import ar.edu.uai.lia.lookiate.model.Garment;
 import ar.edu.uai.lia.lookiate.model.Wardrobe;
 import ar.edu.uai.lia.lookiate.service.WardrobeService;
+import ar.edu.uai.lia.lookiate.security.AccessGuard;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -22,6 +23,9 @@ class WardrobeControllerTest {
 
     @Mock
     private WardrobeService wardrobeService;
+
+    @Mock
+    private AccessGuard accessGuard;
 
     @InjectMocks
     private WardrobeController wardrobeController;

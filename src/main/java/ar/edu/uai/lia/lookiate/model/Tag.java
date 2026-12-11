@@ -1,5 +1,6 @@
 package ar.edu.uai.lia.lookiate.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -15,6 +16,7 @@ public class Tag {
     private String tagType;
     private String tagValue;
 
+    @JsonIgnore
     @ManyToOne
     @JoinColumn(name = "garment_id")
     @ToString.Exclude
