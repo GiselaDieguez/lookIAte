@@ -63,6 +63,7 @@ public class SecurityConfig {
                         // que el usuario recibe a través de sus grupos.
                         .requestMatchers("/admin/users/**").hasAuthority(USUARIOS_GESTIONAR)
                         .requestMatchers("/admin/backups/**", "/admin/backups").hasAuthority(BACKUP_GESTIONAR)
+                        .requestMatchers("/admin/reports/**").hasAuthority(REPORTES_VER)
                         .requestMatchers("/admin/bitacora/**", "/admin/bitacora").hasAuthority(BITACORA_VER)
                         // Restaurar una versión modifica al usuario: lo hace quien administra usuarios.
                         .requestMatchers(HttpMethod.POST, "/admin/audit/**").hasAuthority(USUARIOS_GESTIONAR)

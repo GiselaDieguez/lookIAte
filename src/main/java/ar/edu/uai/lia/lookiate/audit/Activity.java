@@ -24,6 +24,7 @@ public enum Activity {
     ALTA_GRUPO("Alta de grupo de permisos", ADMINISTRACION, ALTA),
     MODIFICACION_GRUPO("Modificación de grupo de permisos", ADMINISTRACION, ALTA),
     BAJA_GRUPO("Baja de grupo de permisos", ADMINISTRACION, ALTA),
+    REPORTE_EXPORTADO("Exportación de reporte con datos de usuarios", ADMINISTRACION, MEDIA),
     // Armario.
     ALTA_PRENDA("Alta de prenda", ARMARIO, BAJA),
     MODIFICACION_PRENDA_IMAGEN("Cambio de foto de prenda", ARMARIO, BAJA),
