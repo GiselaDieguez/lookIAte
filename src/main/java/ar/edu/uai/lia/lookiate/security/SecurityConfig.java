@@ -57,6 +57,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/auth/register", "/auth/login",
                                 "/auth/password/forgot", "/auth/password/reset").permitAll()
                         .requestMatchers(HttpMethod.GET, "/outfit/public", "/outfit/public/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/health", "/wake").permitAll()
                         // Respuestas de error de Spring (ResponseStatusException, 404, etc.).
                         .requestMatchers("/error").permitAll()
                         // Permisos (módulo de seguridad, patrón Composite): cada área exige un permiso

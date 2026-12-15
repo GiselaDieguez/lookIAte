@@ -52,6 +52,13 @@ class SecurityIntegrationTest {
         mvc.perform(get("/user/cualquiera")).andExpect(status().isUnauthorized());
     }
 
+    /** Los usan Render y la app antes de iniciar sesión. */
+    @Test
+    void healthAndWakeArePublic() throws Exception {
+        mvc.perform(get("/health")).andExpect(status().isOk());
+        mvc.perform(get("/wake")).andExpect(status().isOk());
+    }
+
     @Test
     void invalidTokenIs401() throws Exception {
         mvc.perform(get("/auth/me").header("Authorization", "Bearer no-es-un-jwt"))
