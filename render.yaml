@@ -1,4 +1,5 @@
 # Crea los tres servicios de LookIAte en Render (New > Blueprint). Guía: docs/DESPLIEGUE_RENDER.md
+# La base lookiate-db ya tiene que existir: los servicios toman sus datos de ahí.
 # Los valores con "sync: false" los pide Render al crear el Blueprint: nunca van en este archivo.
 services:
   - type: web
@@ -11,8 +12,16 @@ services:
     envVars:
       - key: AI_INTERNAL_TOKEN
         generateValue: true
+      - key: DB_HOST
+        fromDatabase: { name: lookiate-db, property: host }
+      - key: DB_NAME
+        fromDatabase: { name: lookiate-db, property: database }
+      - key: DB_USERNAME
+        fromDatabase: { name: lookiate-db, property: user }
       - key: DB_PASSWORD
-        fromService: { type: web, name: lookiate-api, envVarKey: DB_PASSWORD }
+        fromDatabase: { name: lookiate-db, property: password }
+      - key: DB_SSLMODE # red interna de Render
+        value: prefer
       - key: GEMINI_API_KEY
         sync: false
       - key: REMOVEBG_API_KEY
@@ -29,8 +38,16 @@ services:
         fromService: { type: web, name: lookiate-ia, envVarKey: AI_INTERNAL_TOKEN }
       - key: JWT_SECRET
         generateValue: true
+      - key: DB_HOST
+        fromDatabase: { name: lookiate-db, property: host }
+      - key: DB_NAME
+        fromDatabase: { name: lookiate-db, property: database }
+      - key: DB_USERNAME
+        fromDatabase: { name: lookiate-db, property: user }
       - key: DB_PASSWORD
-        sync: false
+        fromDatabase: { name: lookiate-db, property: password }
+      - key: DB_SSLMODE # red interna de Render
+        value: prefer
       - key: ADMIN_EMAIL
         sync: false
       - key: ADMIN_PASSWORD
