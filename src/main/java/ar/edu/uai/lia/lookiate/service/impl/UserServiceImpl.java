@@ -1,9 +1,12 @@
 package ar.edu.uai.lia.lookiate.service.impl;
 
+import ar.edu.uai.lia.lookiate.model.SubscriptionType;
 import ar.edu.uai.lia.lookiate.model.User;
 import ar.edu.uai.lia.lookiate.repository.UserRepository;
 import ar.edu.uai.lia.lookiate.service.UserService;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Date;
 import java.util.UUID;
@@ -24,13 +27,14 @@ public class UserServiceImpl implements UserService {
         }
         user.setCreatedAt(new Date());
         user.setIsActive(true);
+        user.setSubscriptionType(validSubscription(user.getSubscriptionType()).name());
         return userRepository.save(user);
     }
 
     @Override
-    public void updateProfile(String userId, String userName) {
+    public void updateProfile(String userId, String userName, String userLocation) {
         User user = getUserOrThrow(userId);
-        user.updateProfile(userName);
+        user.updateProfile(userName, userLocation);
         userRepository.save(user);
     }
 
@@ -48,9 +52,19 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void updateSubscription(String userId, String newType) {
+        SubscriptionType type = validSubscription(newType);
         User user = getUserOrThrow(userId);
-        user.changeSubscription(newType);
+        user.changeSubscription(type.name());
         userRepository.save(user);
+    }
+
+    private SubscriptionType validSubscription(String value) {
+        try {
+            return SubscriptionType.from(value);
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Tipo de suscripción inválido: " + value + ". Valores posibles: FREE, PREMIUM");
+        }
     }
 
     private User getUserOrThrow(String userId) {

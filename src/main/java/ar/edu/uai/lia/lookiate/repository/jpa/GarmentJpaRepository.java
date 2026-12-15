@@ -7,6 +7,7 @@ import java.util.List;
 
 public interface GarmentJpaRepository extends JpaRepository<Garment, String> {
     List<Garment> findByWardrobe_WardrobeId(String wardrobeId);
+    List<Garment> findByWardrobe_User_UserId(String userId);
     List<Garment> findByTagsTagValue(String tagValue);
     List<Garment> findByTagsTagType(String tagType);
 }

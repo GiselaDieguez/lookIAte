@@ -8,8 +8,8 @@ INSERT INTO users (user_id, user_name, user_location, subscription_type, created
 VALUES ('user-0001', 'Ana Pérez', 'Buenos Aires', 'free', NOW(), TRUE)
 ON CONFLICT (user_id) DO NOTHING;
 
-INSERT INTO wardrobes (wardrobe_id, name)
-VALUES ('wardrobe-0001', 'Guardarropa principal')
+INSERT INTO wardrobes (wardrobe_id, name, user_id)
+VALUES ('wardrobe-0001', 'Guardarropa principal', 'user-0001')
 ON CONFLICT (wardrobe_id) DO NOTHING;
 
 INSERT INTO garments (garment_id, garment_img, created_at, confidence_level, wardrobe_id)

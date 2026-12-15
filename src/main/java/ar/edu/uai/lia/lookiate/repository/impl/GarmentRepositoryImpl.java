@@ -42,6 +42,11 @@ public class GarmentRepositoryImpl implements GarmentRepository {
     }
 
     @Override
+    public List<Garment> findByUser(String userId) {
+        return repository.findByWardrobe_User_UserId(userId);
+    }
+
+    @Override
     public List<Garment> findByTag(String tag) {
         return repository.findByTagsTagValue(tag);
     }

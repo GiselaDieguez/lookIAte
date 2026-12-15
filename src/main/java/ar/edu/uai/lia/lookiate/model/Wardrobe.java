@@ -18,7 +18,12 @@ public class Wardrobe {
     private String wardrobeId;
     private String name;
 
-    @OneToMany(mappedBy = "wardrobe")
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    @ToString.Exclude
+    private User user;
+
+    @OneToMany(mappedBy = "wardrobe", fetch = FetchType.EAGER)
     @ToString.Exclude
     private List<Garment> garments = new ArrayList<>();
 

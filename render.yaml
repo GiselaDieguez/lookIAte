@@ -1,0 +1,68 @@
+# Crea los tres servicios de LookIAte en Render (New > Blueprint). Guía: docs/DESPLIEGUE_RENDER.md
+# La base lookiate-db ya tiene que existir: los servicios toman sus datos de ahí.
+# Los valores con "sync: false" los pide Render al crear el Blueprint: nunca van en este archivo.
+services:
+  - type: web
+    name: lookiate-ia
+    runtime: docker
+    repo: https://github.com/GiselaDieguez/lookIAte-IA
+    plan: free
+    region: virginia # la misma región que la base
+    healthCheckPath: /health
+    envVars:
+      - key: AI_INTERNAL_TOKEN
+        generateValue: true
+      - key: DB_HOST
+        fromDatabase: { name: lookiate-db, property: host }
+      - key: DB_NAME
+        fromDatabase: { name: lookiate-db, property: database }
+      - key: DB_USERNAME
+        fromDatabase: { name: lookiate-db, property: user }
+      - key: DB_PASSWORD
+        fromDatabase: { name: lookiate-db, property: password }
+      - key: DB_SSLMODE # red interna de Render
+        value: prefer
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: REMOVEBG_API_KEY
+        sync: false
+
+  - type: web
+    name: lookiate-api
+    runtime: docker
+    plan: free
+    region: virginia
+    healthCheckPath: /health
+    envVars:
+      - key: AI_INTERNAL_TOKEN
+        fromService: { type: web, name: lookiate-ia, envVarKey: AI_INTERNAL_TOKEN }
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_HOST
+        fromDatabase: { name: lookiate-db, property: host }
+      - key: DB_NAME
+        fromDatabase: { name: lookiate-db, property: database }
+      - key: DB_USERNAME
+        fromDatabase: { name: lookiate-db, property: user }
+      - key: DB_PASSWORD
+        fromDatabase: { name: lookiate-db, property: password }
+      - key: DB_SSLMODE # red interna de Render
+        value: prefer
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: AI_BASE_URL # https://lookiate-ia.onrender.com
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS # https://lookiate-app.onrender.com
+        sync: false
+
+  - type: web
+    name: lookiate-app
+    runtime: static
+    repo: https://github.com/GiselaDieguez/lookIAte-app
+    buildCommand: bash render-build.sh
+    staticPublishPath: ./build/web
+    envVars:
+      - key: API_BASE_URL # https://lookiate-api.onrender.com
+        sync: false
